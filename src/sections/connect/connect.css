@@ -1,0 +1,314 @@
+#connect {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 46% 52%;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(55px, 7vw, 150px) var(--side);
+  border-top: var(--line);
+  contain: layout style;
+}
+#connect .field {
+  height: 66%;
+  top: 28%;
+  mask-image: linear-gradient(0deg, transparent, #000 20%);
+}
+#connect h2 {
+  font-size: 5.1vw;
+  animation: rise 0.5s both;
+  margin-bottom: 18px;
+}
+#connect form {
+  padding: clamp(22px, 3.2vw, 72px);
+  border-radius: 40px;
+  background-color: #f4efe669;
+}
+fieldset {
+  margin: 0 0 10px;
+  padding: 0;
+  border: none;
+}
+form label,
+legend {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+fieldset label {
+  display: inline-block;
+  position: relative;
+  margin: 12px 9px 6px 0;
+}
+fieldset input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+fieldset span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 30px;
+  padding: 11px 18px;
+  cursor: pointer;
+  min-height: 44px;
+}
+fieldset svg {
+  display: none;
+}
+fieldset input:focus-visible + span {
+  outline: 2px solid;
+}
+fieldset input:checked + span {
+  background: #141413;
+  color: white;
+  box-shadow: none;
+}
+fieldset input:checked + span svg {
+  display: block;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.row input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  margin: 8px 0 18px;
+  background: #fffc;
+  border: 1px solid #ccc6bb;
+  border-radius: 13px;
+  font-size: 16px;
+  font-weight: 400;
+  resize: vertical;
+}
+form small {
+  display: block;
+  margin-top: 14px;
+  color: #595650;
+}
+.summary {
+  padding: clamp(32px, 5vw, 80px);
+}
+#connect .summary h2 {
+  font-size: clamp(28px, 4vw, 56px);
+}
+.summary textarea {
+  margin-block: 26px;
+  min-height: 180px;
+}
+.summary > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+footer {
+  min-height: 90px;
+  border-top: var(--line);
+}
+footer a:last-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  #connect {
+    display: block;
+  }
+  #connect h2 {
+    font-size: 10vw;
+  }
+  #connect form {
+    margin-top: 32px;
+    border-radius: 28px;
+  }
+  .row {
+    display: block;
+  }
+  fieldset label {
+    margin: 8px 6px 4px 0;
+  }
+  fieldset span {
+    padding: 10px 15px;
+  }
+}
+.wide #connect {
+  height: calc(var(--screen) * 0.847);
+  grid-template-columns: 45% 52%;
+  padding: calc(var(--screen) * 0.14) 3.4vw 0;
+  background: linear-gradient(#fcfaf7 0 16%, #f9f6ef 16%);
+  border-top: none;
+}
+.wide #connect > div {
+  align-self: center;
+  min-height: 24vw;
+}
+.wide #connect h2 {
+  font-size: min(5.45vw, 9.95svh);
+  line-height: 1.02;
+  letter-spacing: -0.067em;
+  font-weight: 755;
+  margin-bottom: 0.96vw;
+}
+.wide #connect .description {
+  font-size: min(2.05vw, 3.65svh);
+  color: #1d1c19;
+  letter-spacing: -0.053em;
+}
+.wide #connect .description:after {
+  margin-top: 2.24vw;
+}
+.wide #connect .field {
+  inset: auto 0 0;
+  width: 70%;
+  height: 80%;
+  opacity: 0.68;
+}
+.wide #connect form {
+  padding: min(3.2svh, 1.95vw) 2.84vw min(2.74svh, 1.6vw) 3.6vw;
+  border-radius: 3.7vw;
+  background: linear-gradient(125deg, #f9f6eee8, #e3dbce9c 70%, #f4efe7b5);
+  box-shadow:
+    0 17px 32px #573a1d24,
+    0 3px 8px #5643280e,
+    inset 0 0 0 2px #fff9,
+    inset 1px 2px 9px #fffc,
+    inset -3px -6px 12px #fff9;
+}
+.wide #connect:not(.entered) form {
+  translate: 0 2.25vw;
+  opacity: 0;
+}
+.wide #connect form legend {
+  font-size: min(1.14vw, 2.14svh);
+}
+.wide #connect fieldset {
+  display: flex;
+  align-items: center;
+  gap: 1.05vw;
+  margin-bottom: min(2vw, 3.5svh);
+}
+.wide #connect fieldset label {
+  margin: min(1.17vw, 2svh) 0 0;
+  font-size: min(1.42vw, 2.38svh);
+  white-space: nowrap;
+}
+.wide #connect fieldset span {
+  padding: 0 1.28vw;
+  min-height: 0;
+  height: min(3.52vw, 6.3svh);
+  border-radius: 1.45vw;
+}
+.wide #connect fieldset input:checked + span {
+  color: var(--ink);
+  background: #fffc;
+  box-shadow:
+    0 5px 12px #30200f24,
+    inset 0 0 0 1px white;
+}
+.wide #connect .row {
+  gap: 1.2vw;
+}
+.wide .field-label {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.wide #connect form :is(.row input, textarea) {
+  background-color: #fbfaf54f;
+  border: 1px solid #ffffffc9;
+  border-radius: 1.05vw;
+  box-shadow:
+    0 3px 12px #685b4510,
+    inset 0 1px 5px #fff8;
+  margin: 0 0 min(1.4vw, 2.2svh);
+  font-size: min(1.36vw, 2.48svh);
+  letter-spacing: -0.026em;
+  padding: 0.85vw 1.22vw;
+}
+.wide #connect form .row input {
+  height: min(3.6vw, 6.55svh);
+}
+.wide #connect form :is(input, textarea)::placeholder {
+  color: #47433d;
+  opacity: 1;
+}
+.wide #connect form textarea {
+  height: min(8.35vw, 14.6svh);
+  resize: none;
+  margin-bottom: min(1.75vw, 3svh);
+}
+.wide #connect form .pill {
+  font-size: min(1.4vw, 2.38svh);
+  gap: 0.5em;
+  padding: 0.63em 1.2em;
+  vertical-align: middle;
+}
+.wide #connect form small {
+  font-size: clamp(11px, 0.93vw, 17px);
+  max-width: 48%;
+  display: inline-block;
+  margin: 0 0 0 1.48vw;
+  vertical-align: middle;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+.wide footer {
+  height: calc(var(--screen) * 0.153);
+  margin-inline: var(--side);
+  align-items: flex-start;
+  padding: 1vw 0 0;
+  min-height: 0;
+  background: #faf7f2;
+  position: relative;
+}
+.wide footer .brand {
+  font-size: 1.48vw;
+}
+.wide footer a:last-child {
+  font-size: 1.21vw;
+}
+@media (max-width: 1050px) {
+  .wide #connect form small {
+    max-width: 49%;
+    font-size: 10.5px;
+  }
+}
+.portrait .field-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.portrait #connect {
+  padding-block: 5svh 3svh;
+}
+.portrait #connect form {
+  margin-top: 3svh;
+}
+.portrait #connect .row input,
+.portrait #connect textarea {
+  margin-block: 0 1.7svh;
+}
+.portrait #connect :is(input, textarea)::placeholder {
+  color: #514a41;
+  opacity: 1;
+}
+.portrait #connect form small {
+  line-height: 1.35;
+}
+.wide #connect .summary h2 {
+  font-size: clamp(28px, 4vw, 56px);
+}

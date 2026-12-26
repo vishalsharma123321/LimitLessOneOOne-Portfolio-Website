@@ -1,0 +1,469 @@
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.film {
+  position: relative;
+  height: calc(var(--screen) + 158svh);
+  contain: layout style;
+}
+.film-stage {
+  position: sticky;
+  top: var(--header);
+  height: var(--screen);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #f4efe7;
+  contain: layout paint style;
+  transform: translateZ(0);
+}
+.film-frame {
+  position: relative;
+  width: min(100%, calc(var(--screen) * 2.12));
+  height: min(100%, 55vw);
+  isolation: isolate;
+}
+.film-frame > img,
+.film-frame > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateZ(0);
+  will-change: opacity;
+}
+.film-frame > img {
+  transition: opacity 0.32s;
+}
+.film-frame > video.decoded,
+.film-frame > img.current {
+  opacity: 1;
+}
+.film-steps {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  width: 8.2%;
+  height: clamp(44px, 4.4vw, 76px);
+  transform: translateY(-50%);
+  top: 93.8%;
+  left: 15%;
+}
+#web .film-steps {
+  left: 3.2%;
+  top: 70.2%;
+  width: 9.2%;
+}
+#ai .film-steps {
+  left: 2.65%;
+  top: 61.5%;
+  width: 8%;
+}
+#iot .film-steps {
+  left: 90%;
+  top: 94.2%;
+}
+.film-steps button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 0.7rem;
+}
+.film-steps button:after {
+  content: "";
+  display: block;
+  width: 84%;
+  height: clamp(3px, 0.34vw, 8px);
+  border-radius: 2em;
+  background: #cbc9c5;
+  transition:
+    background 0.25s,
+    transform 0.3s;
+}
+.film-steps button[aria-pressed="true"]:after,
+.film-steps button:hover:after {
+  background: #181710;
+}
+.film-steps button:hover:after {
+  transform: scaleY(1.75);
+}
+#web .film-frame:not([data-phase="start"]) .film-steps {
+  opacity: 0;
+  pointer-events: none;
+}
+#web .film-frame .film-steps:focus-within {
+  opacity: 1;
+  background: #fffc;
+  border-radius: 22px;
+}
+.expand-play {
+  position: absolute;
+  left: 75%;
+  top: 49%;
+  transform: translate(-50%, -50%);
+  width: 8.6%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  color: #211e19;
+  background: #e5dbca4d;
+  box-shadow:
+    0 0 0 1px #fffc,
+    inset 0 2px 9px #fffd,
+    0 7px 22px #110b033d;
+  backdrop-filter: blur(16px);
+  transition:
+    scale 0.35s,
+    box-shadow 0.35s;
+  transform-origin: 0 0;
+}
+.expand-play:is(:focus-visible, :hover) {
+  scale: 1.09;
+  box-shadow:
+    0 0 0 9px #ffffff3d,
+    inset 0 1px 12px white;
+}
+.expand-play svg {
+  width: 36%;
+  height: auto;
+}
+.film-controls {
+  position: absolute;
+  inset: 87% 3% 2.4%;
+  display: flex;
+  gap: 1.75vw;
+  align-items: center;
+  border: 1px solid #fff7;
+  box-shadow: inset 0 1px 4px #fff6;
+  background: linear-gradient(120deg, #4b473aa6, #36342899);
+  backdrop-filter: blur(18px);
+  border-radius: 2.7vw;
+  padding-inline: 1%;
+  color: white;
+  font-size: 1.54vw;
+  letter-spacing: -0.045em;
+  transition: opacity 0.15s;
+}
+.film-controls[inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+.film-controls button {
+  border-radius: 100%;
+  height: 83%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+.film-controls button:is(:hover, :focus-visible) {
+  background: #fff4;
+}
+.film-controls svg {
+  width: 52%;
+  height: auto;
+}
+.film-controls input {
+  flex: 1;
+  cursor: pointer;
+  accent-color: white;
+  height: 35px;
+  appearance: none;
+  background: linear-gradient(to right, #fff var(--filled), #fff5 var(--filled))
+    center/100% 0.5vw no-repeat;
+}
+.film-controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.12vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 4px #0004;
+}
+.wide .film-window {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: #fbfaf8;
+}
+
+.portrait .film-stage {
+  --open: 0;
+  --next: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(16px, 3svh, 36px);
+  background: var(--paper);
+  border-block: var(--line);
+}
+.portrait .film-window {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 83svh);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.portrait .film-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024/522;
+  flex: none;
+}
+.portrait #web .film-window {
+  height: min(86vw, 42svh);
+}
+.portrait #web .film-frame {
+  width: calc(204% - var(--open) * 104%);
+  left: calc(var(--open) * 103% - 103%);
+}
+.portrait #mobile .film-window {
+  height: min(80vw, 47svh);
+  width: min(100%, 58svh);
+}
+.portrait #mobile .film-frame {
+  width: 157%;
+  left: -57%;
+}
+.portrait #ai .film-window {
+  height: min(72vw, 44svh);
+  width: min(100%, 64svh);
+}
+.portrait #ai .film-frame {
+  width: calc(153% - var(--open) * 26% + var(--next) * 4%);
+  left: calc(var(--open) * 26% - 53% - var(--next) * 4%);
+}
+.portrait #iot .film-window {
+  height: min(95vw, 46svh);
+  width: min(100%, 62svh);
+}
+.portrait #iot .film-frame {
+  width: calc(204% - var(--open) * 22% - var(--next) * 62%);
+  left: calc(var(--open) * 57% - 104% + var(--next) * 37%);
+}
+.portrait .film-steps,
+.portrait :is(#web, #ai, #iot) .film-steps {
+  position: static;
+  transform: none;
+  width: 110px;
+  height: 44px;
+  flex: none;
+  pointer-events: auto;
+  opacity: 1;
+}
+.portrait .portrait-heading,
+.portrait .portrait-caption {
+  margin-inline: auto;
+  width: min(calc(100% - var(--side) * 2), 67svh);
+}
+.portrait-heading h2 {
+  font-size: clamp(34px, min(10.4vw, 6.7svh), 72px);
+}
+.portrait-heading h3 {
+  font-weight: 530;
+  letter-spacing: -0.045em;
+  font-size: clamp(20px, min(5.9vw, 3.8svh), 34px);
+  margin-top: 1.35svh;
+}
+.portrait-heading h3,
+.portrait-caption p {
+  animation: rise 0.45s both;
+}
+.portrait-caption p {
+  font-size: clamp(16px, 2.07svh, 26px);
+  letter-spacing: -0.025em;
+  line-height: 1.36;
+  min-height: 4.08em;
+}
+.portrait-caption > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1svh;
+}
+.portrait-caption small {
+  font-size: clamp(12px, 1.6svh, 18px);
+  letter-spacing: -0.018em;
+}
+.portrait .film-controls {
+  font-size: 12px;
+  height: 32px;
+  inset: auto 2% 1.3%;
+  border-radius: 24px;
+  gap: 6px;
+}
+.portrait .film-controls input {
+  min-width: 0;
+  height: 30px;
+}
+.portrait .film-controls input::-webkit-slider-thumb {
+  width: 10px;
+}
+.portrait .film-controls button {
+  height: 95%;
+}
+@media (max-height: 665px) {
+  .portrait .film-window {
+    max-height: 39svh;
+  }
+  .portrait .film-stage {
+    gap: 1.8svh;
+  }
+  .portrait .portrait-caption p {
+    font-size: 15px;
+  }
+}
+.product-action {
+  position: absolute;
+  isolation: isolate;
+  border-radius: 1vw;
+  overflow: hidden;
+  transition:
+    background 0.28s,
+    box-shadow 0.3s,
+    scale 0.32s;
+}
+.product-action.order {
+  left: 50.25%;
+  top: 21%;
+  width: 42.25%;
+  height: 24%;
+  border-radius: 2.7vw;
+}
+.product-action.approve {
+  left: 67%;
+  top: 73.6%;
+  width: 27.5%;
+  height: 9.5%;
+  border-radius: 1.6vw;
+}
+.product-action.bouquet {
+  left: 40%;
+  top: 29%;
+  height: 25%;
+  width: 9.75%;
+}
+.product-action.add {
+  left: 40.4%;
+  top: 85.1%;
+  width: 18.9%;
+  height: 6%;
+  border-radius: 99px;
+}
+.product-action.booking {
+  left: 71.5%;
+  top: 3.1%;
+  width: 27.4%;
+  height: 9.7%;
+}
+.product-action:is(:hover, :focus-visible) {
+  box-shadow:
+    0 4px 16px #2c1c0a42,
+    inset 0 0 0 1.5px #ffffffe6;
+  background: radial-gradient(
+    circle at var(--light-x, 50%) var(--light-y, 50%),
+    #ffffff47,
+    transparent 76%
+  );
+  scale: 1.025;
+}
+.portrait #iot .film-frame :is(video, img) {
+  clip-path: inset(0 0 8% 0);
+}
+.manual .film {
+  height: auto;
+}
+.manual .film-stage {
+  position: relative;
+  top: auto;
+}
+.manual #web .film-frame:not([data-phase="start"]) .film-steps {
+  pointer-events: auto;
+  opacity: 1;
+  top: 8%;
+  left: 43%;
+  width: 14%;
+  border-radius: 100px;
+  background: #ffffffe6;
+  padding: 0 1vw;
+}
+.manual .film-controls input {
+  visibility: hidden;
+}
+.manual .film-controls span {
+  flex: 1;
+}
+.manual .film-controls button:last-child {
+  margin-left: auto;
+}
+.manual #connect form {
+  opacity: 1;
+  translate: 0;
+}
+.dialog-body video {
+  width: 100%;
+  max-height: 85svh;
+}
+@media (max-height: 530px) {
+  .manual.portrait .film-stage {
+    height: auto;
+    padding: 28px 0;
+  }
+  .manual.portrait .film-window {
+    min-width: 0;
+    max-height: 90svh;
+  }
+  .manual.portrait .portrait-caption,
+  .manual.portrait .portrait-heading {
+    width: min(90%, 480px);
+  }
+}
+/* Extend the shot into the margins of non-16:9 displays without clipping the demo. */
+.wide .film-window {
+  position: relative;
+  isolation: isolate;
+}
+@media (max-aspect-ratio: 33/20), (min-aspect-ratio: 19/10) {
+  .wide .film-window::before {
+    content: "";
+    position: absolute;
+    inset: -32px;
+    background: var(--ambient) center/cover;
+    filter: blur(18px);
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: -1;
+    transform: translateZ(0);
+  }
+}
+.wide #ai [data-step="2"] .film-steps {
+  top: 62.3%;
+}
+.wide #mobile [data-step="2"] .film-steps {
+  left: 15%;
+}
+.wide .film-steps {
+  z-index: 1;
+}
+.wide #web [data-phase="start"] .film-steps::before {
+  content: "";
+  position: absolute;
+  inset: 32% -4%;
+  background: #fdfcfa;
+  filter: blur(2px);
+  z-index: -1;
+}

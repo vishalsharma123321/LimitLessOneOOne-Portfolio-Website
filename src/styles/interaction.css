@@ -1,0 +1,406 @@
+:is(
+  .brand img,
+  .jump svg,
+  .gallery button svg,
+  .round svg,
+  footer svg,
+  .watch svg,
+  .preview svg,
+  .film-controls svg,
+  .steps button,
+  .index a,
+  .film-steps button,
+  .text-link,
+  .pill svg,
+  fieldset span,
+  fieldset svg
+) {
+  transition:
+    opacity 0.2s,
+    translate 0.32s cubic-bezier(0.2, 0.65, 0.23, 1),
+    rotate 0.32s,
+    scale 0.3s,
+    box-shadow 0.3s,
+    color 0.26s,
+    transform 0.28s,
+    background-color 0.32s;
+}
+:is(
+  .pill,
+  .round,
+  .watch,
+  .preview,
+  .jump,
+  .film-controls button,
+  .expand-play,
+  .text-link,
+  fieldset label span
+) {
+  isolation: isolate;
+  overflow: hidden;
+}
+:is(
+  .pill,
+  .watch,
+  .preview,
+  .film-controls button,
+  .text-link,
+  fieldset label span
+) {
+  position: relative;
+}
+:is(
+  .pill,
+  .round,
+  .watch,
+  .jump,
+  .film-controls button,
+  .expand-play,
+  fieldset label span
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    95px circle at var(--light-x, 50%) var(--light-y, 50%),
+    #fffc,
+    transparent 96%
+  );
+  transition: opacity 0.26s;
+}
+.pill::before,
+.film-controls button::before,
+fieldset input:checked + span:before {
+  background: radial-gradient(
+    90px circle at var(--light-x, 50%) var(--light-y, 50%),
+    #ffffff45,
+    transparent 94%
+  );
+}
+.pill,
+.round,
+.watch,
+.jump,
+.preview {
+  transition:
+    translate 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s,
+    background-color 0.3s,
+    color 0.3s;
+}
+.pill:is(:hover, :focus-visible) {
+  box-shadow: 0 9px 18px #2e201a30;
+  transform: translateY(-2px);
+  background: #1b1b1b;
+}
+.pill:is(:hover, :focus-visible) svg,
+.text-link:is(:hover, :focus-visible) svg,
+.gallery button:is(:hover, :focus-visible) svg {
+  transform: translate(14%, -14%);
+}
+button:active,
+.pill:active {
+  scale: 0.98;
+}
+.round.close:is(:hover, :focus-visible) svg {
+  rotate: 90deg;
+}
+.round.down:is(:hover, :focus-visible) svg {
+  translate: 0 12%;
+}
+footer a:is(:hover, :focus-visible) svg {
+  translate: 0 -16%;
+}
+.brand:is(:hover, :focus-visible) img {
+  translate: 3px -1px;
+  rotate: 6deg;
+}
+.brand:focus-visible img {
+  scale: 1.04;
+}
+.preview:is(:hover, :focus-visible) {
+  color: var(--ink);
+  translate: 0 -1px;
+}
+.preview:is(:hover, :focus-visible) svg,
+.watch:is(:hover, :focus-visible) svg,
+.film-controls button:is(:hover, :focus-visible) svg {
+  scale: 1.2;
+}
+.jump:is(:hover, :focus-visible) {
+  background-color: #eeeae29c;
+  box-shadow: 0 4px 16px #3d2e1916;
+}
+.wide .jump {
+  overflow: visible;
+}
+.index a:is(:hover, :focus-visible) {
+  translate: 0.32em 0;
+}
+:is(.steps button, .film-steps button):is(:hover, :focus-visible) {
+  scale: 1.08;
+}
+#connect form,
+.hero .index {
+  isolation: isolate;
+  position: relative;
+  transition:
+    box-shadow 0.4s,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.65s,
+    translate 0.8s;
+}
+#connect form:before,
+.hero .index:before,
+.index-dock:before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: radial-gradient(
+    260px circle at var(--light-x, 40%) var(--light-y, 30%),
+    #fffffff2,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.hero .index {
+  animation: index-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes index-enter {
+  from {
+    opacity: 0;
+    translate: 0 2.25vw;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.hero .index:before,
+.index-dock:before {
+  background: radial-gradient(
+    280px circle at var(--light-x, 40%) var(--light-y, 30%),
+    #ffffff,
+    rgba(235, 224, 206, 0.32) 48%,
+    transparent 74%
+  );
+}
+.hero .index:focus-within {
+  box-shadow:
+    0 18px 40px #52361c24,
+    inset 0 0 6px white,
+    inset 0 0 1px 2px white;
+}
+/* Compact vertical right-edge dock shown once scrolled past the hero (landscape/desktop). */
+.portrait .index-dock {
+  display: none;
+}
+.index.index-dock {
+  position: fixed;
+  isolation: isolate;
+  right: clamp(14px, 1.4vw, 26px);
+  top: 50%;
+  left: auto;
+  bottom: auto;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  width: 56px;
+  padding: 12px 10px;
+  border-radius: 28px;
+  border: 1px solid #2b211626;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(123deg, #fffffff5, #ede6dcdf 65%, #fffd), #faf8f2ea;
+  box-shadow:
+    0 14px 32px #3b2a1924,
+    0 3px 8px #351c051c,
+    inset 0 0 0 1.5px #ffffffd6;
+  transform: translate3d(28px, -50%, 0);
+  transition:
+    width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s;
+  will-change: transform, width, opacity;
+}
+.index.index-dock[data-visible="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, -50%, 0);
+}
+.index.index-dock a {
+  min-height: 36px;
+  gap: 12px;
+  padding-left: 11px;
+  font-size: clamp(14px, 1.08vw, 18px);
+  white-space: nowrap;
+  flex: none;
+  transition:
+    padding-left 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.32s cubic-bezier(0.2, 0.65, 0.23, 1),
+    color 0.26s;
+}
+.index.index-dock a::before {
+  left: 0;
+  width: 6px;
+  height: 6px;
+  aspect-ratio: 1;
+}
+.index.index-dock .dock-num {
+  font-size: 0.85em;
+  min-width: 1.45em;
+  transition: color 0.26s;
+}
+.index.index-dock a[aria-current] .dock-num {
+  color: var(--ink);
+  font-weight: 650;
+}
+.index.index-dock .dock-label {
+  font-weight: 510;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.index.index-dock[data-visible="true"]:is(:hover, :focus-within) {
+  width: clamp(216px, 15.8vw, 276px);
+  padding: 16px 24px 16px 22px;
+  border-radius: 30px;
+}
+.index.index-dock[data-visible="true"]:is(:hover, :focus-within) a {
+  padding-left: 16px;
+}
+.index.index-dock[data-visible="true"]:is(:hover, :focus-within) .dock-label {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition-delay: 0.06s;
+}
+.index.index-dock[data-visible="true"]:focus-within {
+  box-shadow:
+    0 18px 40px #52361c24,
+    inset 0 0 6px white,
+    inset 0 0 1px 2px white;
+}
+#connect form:focus-within {
+  box-shadow:
+    0 18px 40px #52361c24,
+    inset 0 0 6px white,
+    inset 0 0 1px 2px white;
+}
+#connect form :is(input:not([type="checkbox"]), textarea) {
+  transition:
+    box-shadow 0.28s,
+    background-color 0.28s,
+    transform 0.28s,
+    border-color 0.28s;
+}
+#connect form :is(input:not([type="checkbox"]), textarea):is(:focus, :hover) {
+  background-color: #fffdfbe8;
+  border-color: #918678;
+  box-shadow:
+    0 6px 14px #44351c12,
+    inset 0 1px 5px #fff9;
+  transform: translateY(-2px);
+}
+#connect form :is(input:not([type="checkbox"]), textarea):focus-visible {
+  outline: 2px solid #806c53;
+  outline-offset: 2px;
+}
+fieldset label:has(input:focus-visible) span,
+fieldset label:hover span {
+  translate: 0 -3px;
+  box-shadow:
+    0 6px 14px #44351c30,
+    inset 0 0 0 1px #fffa;
+}
+fieldset svg {
+  pointer-events: none;
+}
+fieldset input:checked + span svg {
+  animation: tick 0.32s cubic-bezier(0.16, 0.9, 0.3, 1.45);
+}
+@keyframes tick {
+  from {
+    scale: 0.2;
+    rotate: -60deg;
+  }
+}
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  #connect form:hover {
+    transform: perspective(1000px) rotateY(var(--tilt-y, 0deg))
+      rotateX(var(--tilt-x, 0deg)) translateY(-4px);
+    box-shadow:
+      0 24px 42px #4d341b28,
+      0 5px 10px #3923030d,
+      inset 0 0 8px white;
+  }
+  .hero .index:hover {
+    transform: perspective(1000px) rotateY(calc(var(--tilt-y, 0deg) * 2.2))
+      rotateX(calc(var(--tilt-x, 0deg) * 2.2)) translateY(-6px);
+    box-shadow:
+      0 28px 48px #4d341b30,
+      0 8px 14px #39230314,
+      inset 0 0 10px white;
+  }
+  .index.index-dock[data-visible="true"]:hover {
+    transform: translate3d(0, -50%, 0) perspective(1000px)
+      rotateY(calc(var(--tilt-y, 0deg) * 2))
+      rotateX(calc(var(--tilt-x, 0deg) * 2)) translateY(-4px);
+    box-shadow:
+      0 24px 42px #4d341b2c,
+      0 6px 12px #39230312,
+      inset 0 0 8px white;
+  }
+  :is(
+      .pill,
+      .round,
+      .watch,
+      .jump,
+      .film-controls button,
+      .expand-play,
+      fieldset label span,
+      #connect form,
+      .hero .index,
+      .index-dock
+    ):hover:before {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button):is(:focus-visible, :hover),
+  :is(button, a):is(:focus-visible, :hover) :is(svg, img),
+  #connect form :is(input, textarea, span):is(:focus, :hover) {
+    scale: none !important;
+    translate: none !important;
+    rotate: none !important;
+  }
+  .pill:hover,
+  .round:hover,
+  .pill:hover svg,
+  .gallery button:hover img,
+  #connect form :is(input, textarea):is(:focus, :hover),
+  .hero .index:hover {
+    transform: none !important;
+  }
+  .index.index-dock[data-visible="true"],
+  .index.index-dock[data-visible="true"]:hover {
+    transform: translate3d(0, -50%, 0) !important;
+  }
+}

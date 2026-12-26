@@ -1,0 +1,208 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: clamp(50px, 5vw, 115px) 7vw clamp(132px, 10.6vw, 260px) var(--side);
+  min-height: calc(87svh - var(--header));
+  background: linear-gradient(112deg, #fcfbfa 22%, #fbfaf8 60%, #f4f0eb);
+}
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(100deg, transparent 0%, #0004 25%, #000 64%);
+  transform: translateZ(0);
+  will-change: transform;
+}
+h1 {
+  text-transform: uppercase;
+  font-size: 6.42vw;
+  letter-spacing: -0.067em;
+  font-weight: 750;
+  line-height: 0.995;
+  margin: 0.24em 0 0.31em;
+  color: #090908;
+}
+h1 span {
+  color: #323230;
+}
+.lede {
+  font-size: clamp(19px, 1.75vw, 40px);
+  letter-spacing: -0.035em;
+  max-width: 29em;
+  line-height: 1.27;
+  font-weight: 450;
+}
+.hero .index {
+  margin-top: 0.4vw;
+}
+.down {
+  position: absolute;
+  bottom: clamp(26px, 3vw, 70px);
+  left: var(--side);
+}
+.down svg {
+  width: 52%;
+  height: auto;
+  stroke-width: 1.6;
+}
+@media (max-width: 1170px) and (min-width: 761px) {
+  .hero {
+    padding-right: 4vw;
+  }
+  h1 {
+    font-size: 6.05vw;
+  }
+  .hero .index {
+    width: 25vw;
+    min-width: 210px;
+  }
+  .hero-copy {
+    width: 60vw;
+  }
+  .hero .eyebrow {
+    font-size: 1.25vw;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    display: block;
+    min-height: calc(82svh - var(--header));
+    padding: clamp(44px, 8svh, 86px) var(--side) 140px;
+  }
+  .hero .index {
+    display: none;
+  }
+  .hero .eyebrow {
+    max-width: 27em;
+  }
+  h1 {
+    font-size: 11.65vw;
+    margin: 0.45em 0 0.55em;
+  }
+  h1 span {
+    display: block;
+    max-width: 7em;
+  }
+  .lede {
+    font-size: clamp(17px, 4.6vw, 22px);
+    max-width: 30em;
+  }
+  .field {
+    mask-image: linear-gradient(transparent 50%, black 78%);
+  }
+}
+.wide .hero {
+  height: var(--screen);
+  min-height: 0;
+  padding: calc(var(--screen) * 0.095) 7.02vw 0 4vw;
+  background: linear-gradient(100deg, #fcfbf9, #faf9f7 80%, #f6f4f1);
+}
+.wide .hero-copy {
+  width: 66vw;
+}
+.wide .eyebrow {
+  font-size: min(1.24vw, 2.2svh);
+  letter-spacing: 0.115em;
+}
+.wide h1 {
+  font-size: min(6.69vw, 11.95svh);
+  letter-spacing: -0.058em;
+  line-height: 0.974;
+  font-weight: 773;
+  margin: 0.326em 0 0.222em -0.04em;
+}
+.wide h1 span {
+  color: #363533;
+}
+.wide .lede {
+  font-size: min(1.91vw, 3.5svh);
+  letter-spacing: -0.042em;
+  line-height: 1.15;
+  max-width: 25.5em;
+}
+.wide .hero .index {
+  margin-top: 0.38vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 1.22vw 2.68vw 1.32vw 4vw;
+  width: 20.9vw;
+  height: min(35.74vw, 65svh);
+  min-width: 0;
+  border-radius: 3vw;
+  background:
+    linear-gradient(120deg, #ffffffa8, #e1d7cb4d 60%, #fff9), #eee6de5c;
+  box-shadow:
+    0 24px 35px #483b2924,
+    0 6px 10px #6445211f,
+    inset 0 0 0 3px #fff8,
+    inset 4px 5px 12px #9d86682c,
+    inset -6px -8px 14px #ffff;
+}
+.wide .hero .index a {
+  min-height: 0;
+  flex: 1;
+  font-size: min(1.44vw, 2.8svh);
+  gap: 1.44vw;
+  white-space: nowrap;
+}
+.wide .hero .index a:before {
+  left: -2vw;
+}
+.wide .hero .index span {
+  font-size: 0.96em;
+  opacity: 0.85;
+}
+.wide .hero .round {
+  left: 3.3vw;
+  bottom: 3.12vw;
+  width: min(3.9vw, 6svh);
+}
+.wide .hero .field {
+  opacity: 0.65;
+  mask-image: linear-gradient(102deg, transparent 0%, #0007 25%, #000 69%);
+}
+@media (max-width: 760px) {
+  .hero {
+    min-height: calc(100svh - var(--header));
+    padding-bottom: 90px;
+  }
+}
+.wide .lede {
+  max-width: 26.5em;
+}
+.portrait .hero {
+  min-height: var(--screen);
+}
+@media (max-height: 680px) and (max-width: 760px) {
+  .portrait .hero {
+    padding-block: 6svh;
+  }
+  .portrait h1 {
+    font-size: min(11.5vw, 8.6svh);
+  }
+}
+@media (max-aspect-ratio: 6/5) and (min-width: 761px) {
+  .portrait .hero {
+    flex-direction: column;
+    gap: 4svh;
+    min-height: var(--screen);
+    justify-content: center;
+    padding: 3svh 6vw 8svh;
+  }
+  .portrait .hero h1 {
+    font-size: min(9vw, 9svh);
+  }
+  .portrait .hero-copy {
+    width: 100%;
+  }
+  .portrait .hero .index {
+    display: none;
+  }
+}

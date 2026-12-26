@@ -1,0 +1,478 @@
+/* Four distinct GPU-composited scroll showcase stages sharing .film / .film-stage geometry. */
+.showcase {
+  position: relative;
+  height: calc(var(--screen) + 215svh);
+  contain: layout style;
+  border-top: var(--line);
+}
+.showcase-stage {
+  position: sticky;
+  top: var(--header);
+  height: var(--screen);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(10px, 1.8svh, 22px);
+  padding: clamp(14px, 2.4svh, 30px) var(--side) clamp(14px, 2.4svh, 28px);
+  overflow: hidden;
+  background: var(--paper);
+  contain: layout paint style;
+  transform: translateZ(0);
+}
+
+/* Subtle surface shifts give each discipline its own editorial mood. */
+.showcase-rail .showcase-stage {
+  background: linear-gradient(180deg, #fcfbf9 0%, #f5f1ea 100%);
+}
+.showcase-deck .showcase-stage {
+  background: radial-gradient(circle at 75% 45%, #efe8de 0%, #fbfaf8 62%);
+}
+.showcase-shutter .showcase-stage {
+  background: linear-gradient(135deg, #faf9f6 0%, #f0ebe3 100%);
+}
+.showcase-orbit .showcase-stage {
+  background: radial-gradient(circle at 50% 60%, #e9e2d8 0%, #f8f5f0 56%, #fbfaf8 100%);
+}
+
+/* Header band */
+.showcase-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(16px, 3vw, 48px);
+  flex: none;
+}
+.showcase-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 1.2vw, 20px);
+  max-width: 48%;
+}
+.showcase-num {
+  font-size: clamp(12px, 1vw, 17px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: #777168;
+  padding-top: 0.35em;
+}
+.showcase-heading h2 {
+  font-size: clamp(28px, min(4vw, 6.2svh), 68px);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  font-weight: 740;
+}
+.showcase-sub {
+  margin-top: 0.45em;
+  font-size: clamp(13px, min(1.08vw, 1.9svh), 19px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #514d46;
+  max-width: 40ch;
+}
+.showcase-meta {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 2vw, 32px);
+  text-align: right;
+  max-width: 44%;
+}
+.showcase-counter {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  flex: none;
+}
+.showcase-counter strong {
+  font-size: clamp(24px, min(2.8vw, 4.4svh), 48px);
+  font-weight: 700;
+  line-height: 1;
+}
+.showcase-counter span {
+  font-size: clamp(12px, 1.1vw, 18px);
+  color: #7a746b;
+  margin-left: 4px;
+}
+.showcase-now {
+  animation: showcase-copy 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes showcase-copy {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.showcase-tag {
+  display: inline-block;
+  font-size: clamp(10px, 0.78vw, 13px);
+  font-weight: 640;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b5f4f;
+  margin-bottom: 3px;
+}
+.showcase-now h3 {
+  font-size: clamp(16px, min(1.5vw, 2.5svh), 26px);
+  letter-spacing: -0.04em;
+  font-weight: 660;
+  line-height: 1.15;
+}
+.showcase-now p {
+  margin-top: 3px;
+  font-size: clamp(12px, min(0.95vw, 1.65svh), 16px);
+  line-height: 1.32;
+  color: #555049;
+  max-width: 38ch;
+  margin-left: auto;
+}
+
+/* Main interactive viewport */
+.showcase-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.showcase-card {
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+.showcase-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* -----------------------------------------------------------
+   1. WEB SYSTEMS — Cinematic horizontal gallery rail
+   ----------------------------------------------------------- */
+.viewport-rail {
+  overflow: visible;
+  margin-inline: calc(var(--side) * -1);
+  width: calc(100% + var(--side) * 2);
+  --rail-w: min(58vw, calc(var(--screen) * 1.02));
+  --rail-gap: clamp(18px, 2.6vw, 42px);
+}
+.rail-track {
+  display: flex;
+  align-items: center;
+  gap: var(--rail-gap);
+  width: 100%;
+  padding-inline: calc((100% - var(--rail-w)) / 2);
+  will-change: transform;
+}
+.rail-card {
+  flex: 0 0 var(--rail-w);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rail-card .card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(16px, 1.8vw, 28px);
+  overflow: hidden;
+  background: #e9e3d9;
+  box-shadow:
+    0 24px 54px #2f231426,
+    0 4px 12px #2f231414,
+    0 0 0 1px #ffffffc4 inset;
+}
+.rail-card .card-media img {
+  will-change: transform;
+}
+.rail-card figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-inline: 4px;
+  font-size: clamp(12px, 0.95vw, 15px);
+  color: #6b655c;
+  letter-spacing: -0.02em;
+}
+.rail-card figcaption b {
+  font-size: clamp(14px, 1.15vw, 19px);
+  color: var(--ink);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+}
+
+/* -----------------------------------------------------------
+   2. MOBILE CRAFT — 3D tactile stacked card deck
+   ----------------------------------------------------------- */
+.viewport-deck {
+  perspective: 1400px;
+}
+.deck-stack {
+  position: relative;
+  width: min(62vw, calc(var(--screen) * 1.06));
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  transform-style: preserve-3d;
+}
+.deck-card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  border-radius: clamp(18px, 2vw, 32px);
+  overflow: hidden;
+  background: #ece6dc;
+  box-shadow:
+    0 28px 60px #2b20132e,
+    0 6px 14px #2b20131a,
+    0 0 0 1px #ffffffd8 inset;
+}
+.deck-card .card-media {
+  width: 100%;
+  height: 100%;
+}
+
+/* -----------------------------------------------------------
+   3. IT, CLOUD & AI — Alternating architectural shutter wipe
+   ----------------------------------------------------------- */
+.viewport-shutter {
+  padding-block: 4px;
+}
+.shutter-frame {
+  position: relative;
+  width: min(68vw, calc(var(--screen) * 1.16));
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(16px, 1.8vw, 28px);
+  overflow: hidden;
+  background: #e6dfd4;
+  box-shadow:
+    0 26px 56px #2d211226,
+    0 4px 12px #2d211214,
+    0 0 0 1px #ffffffcc inset;
+}
+.shutter-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: default;
+  will-change: clip-path;
+}
+.shutter-layer img {
+  will-change: transform;
+}
+.shutter-scrim {
+  position: absolute;
+  inset: 0;
+  background: #14110e;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+.shutter-seam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+  will-change: transform, opacity;
+}
+.shutter-seam.seam-v::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, #fff, #fff 85%, transparent);
+  box-shadow: 0 0 18px 2px rgba(255, 255, 255, 0.85);
+}
+.shutter-seam.seam-h::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, #fff 85%, transparent);
+  box-shadow: 0 0 18px 2px rgba(255, 255, 255, 0.85);
+}
+
+/* -----------------------------------------------------------
+   4. HARDWARE + IoT — 3D semicircular orbit carousel
+   ----------------------------------------------------------- */
+.viewport-orbit {
+  perspective: 1600px;
+  overflow: visible;
+}
+.orbit-stage {
+  position: relative;
+  width: min(56vw, calc(var(--screen) * 0.98));
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  transform-style: preserve-3d;
+}
+.orbit-card {
+  position: absolute;
+  inset: 0;
+  border-radius: clamp(18px, 1.9vw, 30px);
+  overflow: hidden;
+  background: #e9e3d8;
+  box-shadow:
+    0 30px 64px #2c21142e,
+    0 6px 14px #2c211417,
+    0 0 0 1px #ffffffd8 inset;
+}
+.orbit-card .card-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.orbit-sheen {
+  position: absolute;
+  inset: -10% -30%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 65%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Bottom chapter tabs + progress bar */
+.showcase-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: none;
+}
+.showcase-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 1.4vw, 20px);
+}
+.showcase-nav button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: clamp(12px, 0.96vw, 15px);
+  letter-spacing: -0.025em;
+  color: #6d675f;
+  text-align: left;
+  transition:
+    color 0.25s,
+    background-color 0.25s;
+}
+.showcase-nav button span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.9em;
+  opacity: 0.75;
+}
+.showcase-nav button b {
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.showcase-nav button:hover,
+.showcase-nav button:focus-visible {
+  color: var(--ink);
+  background: #ece6dc8c;
+}
+.showcase-nav button[aria-pressed="true"] {
+  color: var(--ink);
+  background: #ffffffd6;
+  box-shadow:
+    0 2px 10px #3a2a1612,
+    inset 0 0 0 1px #241b1014;
+}
+.showcase-track {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background: #221b111c;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.showcase-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Portrait / mobile responsiveness */
+.portrait .showcase-top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.portrait .showcase-heading,
+.portrait .showcase-meta {
+  max-width: 100%;
+  text-align: left;
+}
+.portrait .showcase-meta {
+  align-items: flex-start;
+  width: 100%;
+}
+.portrait .showcase-now p {
+  margin-left: 0;
+}
+.portrait .viewport-rail {
+  --rail-w: 84vw;
+  --rail-gap: 14px;
+}
+.portrait .deck-stack,
+.portrait .shutter-frame,
+.portrait .orbit-stage {
+  width: 92vw;
+}
+.portrait .showcase-nav button {
+  padding: 6px 8px;
+  justify-content: center;
+}
+.portrait .showcase-nav button b {
+  display: none;
+}
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .showcase-sub {
+    display: none;
+  }
+}
+
+/* Manual / reduced-motion fallback */
+.manual .showcase {
+  height: auto;
+}
+.manual .showcase-stage {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: min(84svh, 680px);
+}
+.manual .showcase-card {
+  transition:
+    opacity 0.3s,
+    transform 0.35s;
+}

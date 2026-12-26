@@ -8,6 +8,7 @@ import {
 } from "../src/hooks/chunkWindow.ts";
 import { formatBrief, mailLink } from "../src/sections/connect/brief.ts";
 import { sections, services } from "../src/content/studio.ts";
+import { showcases } from "../src/content/showcases.ts";
 import { existsSync } from "node:fs";
 
 test("scroll positions stay within the timeline", () => {
@@ -142,4 +143,19 @@ test("activeIndexAt resolves section index from cached bounds", () => {
   assert.equal(activeIndexAt(400, 800, 72, 4200, bounds), 1);
   assert.equal(activeIndexAt(2200, 800, 72, 4200, bounds), 2);
   assert.equal(activeIndexAt(4199, 800, 72, 4200, bounds), 3);
+});
+
+test("all scroll showcase images exist and each section uses a distinct animation", () => {
+  const variants = new Set<string>();
+  for (const id of Object.keys(cues) as (keyof typeof cues)[]) {
+    const config = showcases[id];
+    assert.ok(config, `Missing showcase for ${id}`);
+    variants.add(config.variant);
+    assert.equal(config.items.length, 4);
+    for (const item of config.items) {
+      const diskPath = "public/" + item.src.replace(/^\.\//, "");
+      assert.ok(existsSync(diskPath), `Missing image ${diskPath}`);
+    }
+  }
+  assert.equal(variants.size, 4);
 });

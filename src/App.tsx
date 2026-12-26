@@ -9,13 +9,13 @@ import { sections, services } from "./content/studio";
 import type { SceneId } from "./motion/timeline";
 import { followPointer } from "./motion/followPointer";
 // Keep section layout CSS eager so chunk placeholders match exact final heights (zero CLS).
-import "./sections/services/film.css";
+import "./sections/services/showcase.css";
 import "./sections/portfolio/portfolio.css";
 import "./sections/connect/connect.css";
 import "./styles/interaction.css";
 
-const LazyFilm = lazy(() =>
-  import("./sections/services/Film").then((m) => ({ default: m.Film })),
+const LazyShowcase = lazy(() =>
+  import("./sections/services/Showcase").then((m) => ({ default: m.Showcase })),
 );
 const LazyPortfolio = lazy(() =>
   import("./sections/portfolio/Portfolio").then((m) => ({
@@ -35,12 +35,12 @@ function FilmPlaceholder({ id }: { id: SceneId }) {
   const title = sections.find(([key]) => key === id)![1];
   return (
     <section
-      className="film"
+      className="film showcase"
       id={id}
       aria-labelledby={id + "-title"}
       data-chunk-state="deferred"
     >
-      <div className="film-stage">
+      <div className="film-stage showcase-stage">
         <div className="visually-hidden">
           <h2 id={id + "-title"}>{title}</h2>
         </div>
@@ -97,12 +97,11 @@ export default function App() {
           if (!mounted) return <FilmPlaceholder key={id} id={id} />;
           return (
             <Suspense key={id} fallback={<FilmPlaceholder id={id} />}>
-              <LazyFilm
+              <LazyShowcase
                 id={id}
                 playback={playback}
-                loadVideo={chunks.isVideoActive(sectionIndex)}
                 isCurrent={isCurrent}
-                preloadVideo={isCurrent || isNext}
+                preloadImages={isCurrent || isNext}
               />
             </Suspense>
           );
